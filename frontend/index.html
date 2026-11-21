@@ -1,0 +1,321 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>AI Chef Assistant</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="stylesheet" href="/static/recipe-results.css">
+  <link rel="stylesheet" href="/static/my-kitchen.css">
+  <link rel="stylesheet" href="/static/cooking-mode.css">
+</head>
+
+<body>
+  <div class="page-shell">
+
+    <header class="navbar">
+      <a class="brand" href="/">
+        <span class="brand-mark">✳</span>
+        <span>AI Chef <b>Assistant</b></span>
+      </a>
+
+      <div class="nav-right">
+        <span class="status-dot"></span>
+        <span>Your kitchen companion</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> GOOD FOOD STARTS HERE</p>
+
+          <h1>
+            Make something<br>
+            <em>beautiful</em> with what<br>
+            you have.
+          </h1>
+
+          <p class="hero-description">
+            A few ingredients, a little inspiration. Let's turn what's
+            in your kitchen into something worth sitting down for.
+          </p>
+
+          <div class="hero-foot">
+            <span class="small-star">✳</span>
+            Less waste. More delicious moments.
+          </div>
+        </div>
+
+        <div class="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85"
+            alt="Fresh ingredients and a colourful meal"
+          >
+
+          <div class="image-note">
+            <span>01 / THE DAILY SPECIAL</span>
+            <b>Fresh ideas, every day.</b>
+          </div>
+
+          <span class="image-stamp">COOK<br>WITH<br>CARE</span>
+        </div>
+      </section>
+
+      <section class="recipe-builder" id="builder">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">LET'S GET COOKING</p>
+            <h2>What's in your kitchen?</h2>
+          </div>
+
+          <span class="step-label">STEP 01 <i>·</i> YOUR INGREDIENTS</span>
+        </div>
+
+        <form id="recipe-form">
+
+          <!-- Manual ingredients -->
+          <div class="ingredient-section">
+            <label class="field-label" for="ingredient-input">
+              Add your ingredients
+              <span>OPTIONAL IF UPLOADING A PHOTO</span>
+            </label>
+
+            <div class="ingredient-entry">
+              <input
+                type="text"
+                id="ingredient-input"
+                placeholder="e.g. potato, onion, tomato..."
+                autocomplete="off"
+              >
+
+              <button type="button" id="add-ingredient">
+                Add ingredient
+              </button>
+            </div>
+
+            <div id="ingredient-chips" class="ingredient-chips"></div>
+
+            <input type="hidden" id="ingredients" name="ingredients">
+
+            <p class="input-hint">
+              Add ingredients one by one. You can remove them anytime.
+            </p>
+          </div>
+
+          <!-- Image upload -->
+          <div class="upload-section">
+            <label class="field-label" for="image">
+              Or show us what's available
+              <span>OPTIONAL</span>
+            </label>
+
+            <label class="upload-card" for="image" id="upload-card">
+              <input
+                id="image"
+                name="image"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+              >
+
+              <div class="upload-content" id="upload-content">
+                <div class="upload-symbol">＋</div>
+
+                <div>
+                  <strong>Drop your ingredient photo here</strong>
+                  <p>or <u>browse files</u> from your device</p>
+                </div>
+
+                <span class="upload-format">JPG · PNG · WEBP</span>
+              </div>
+
+              <div class="preview-wrapper" id="preview-wrapper" hidden>
+                <img id="preview" alt="Selected ingredient preview">
+
+                <div class="preview-info">
+                  <strong id="upload-title">Photo selected</strong>
+                  <span id="upload-help"></span>
+                </div>
+
+                <button type="button" id="remove-image" aria-label="Remove photo">
+                  Remove
+                </button>
+              </div>
+            </label>
+
+            <p id="upload-error" class="upload-error" hidden></p>
+          </div>
+
+          <!-- Cooking preferences -->
+          <div class="preferences-section">
+            <div class="section-heading preference-heading">
+              <div>
+                <p class="eyebrow">MAKE IT YOUR WAY</p>
+                <h2>A few kitchen preferences</h2>
+              </div>
+            </div>
+
+            <div class="preference-grid">
+
+              <label class="form-group">
+                <span>Diet preference</span>
+                <select id="diet" name="diet">
+                  <option value="Any">No preference</option>
+                  <option value="Vegetarian">Vegetarian</option>
+                  <option value="Vegan">Vegan</option>
+                  <option value="Eggetarian">Eggetarian</option>
+                  <option value="Non-vegetarian">Non-vegetarian</option>
+                </select>
+              </label>
+
+              <label class="form-group">
+                <span>What are you making?</span>
+                <select id="meal_type" name="meal_type">
+                  <option value="Any">Surprise me</option>
+                  <option value="Breakfast">Breakfast</option>
+                  <option value="Lunch">Lunch</option>
+                  <option value="Dinner">Dinner</option>
+                  <option value="Snack">Snack</option>
+                  <option value="Dessert">Dessert</option>
+                </select>
+              </label>
+
+              <label class="form-group">
+                <span>Cooking experience</span>
+                <select id="skill_level" name="skill_level">
+                  <option value="Beginner">Beginner</option>
+                  <option value="Intermediate">Intermediate</option>
+                  <option value="Advanced">Advanced</option>
+                </select>
+              </label>
+
+              <label class="form-group">
+                <span>Cooking time (minutes)</span>
+                <input
+                  type="number"
+                  id="cooking_time"
+                  name="cooking_time"
+                  min="5"
+                  max="240"
+                  step="5"
+                  value="30"
+                  required
+                >
+                <small class="input-hint">Choose between 5 and 240 minutes.</small>
+              </label>
+
+              <label class="form-group">
+                <span>Servings (people)</span>
+                <input
+                  type="number"
+                  id="servings"
+                  name="servings"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="2"
+                  required
+                >
+                <small class="input-hint">Choose between 1 and 20 people.</small>
+              </label>
+
+            </div>
+          </div>
+
+          <div class="notes-section">
+            <label class="field-label" for="custom_notes">
+              A note for your chef
+              <span>OPTIONAL</span>
+            </label>
+
+            <textarea
+              id="custom_notes"
+              name="custom_notes"
+              rows="3"
+              placeholder="Anything to keep in mind? Ingredients to avoid, a craving, or something else..."
+            ></textarea>
+          </div>
+
+          <div class="submit-row">
+            <p>
+              <span class="tiny-spark">✳</span>
+              Your next favourite meal might be one click away.
+            </p>
+
+            <button id="submit-button" type="submit">
+              <span id="button-text">Find my recipe</span>
+              <span>↗</span>
+            </button>
+          </div>
+
+        </form>
+      </section>
+
+      <section id="result-section" class="results" aria-live="polite" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">FRESH FROM YOUR KITCHEN</p>
+            <h2>Your recipe is ready.</h2>
+          </div>
+
+          <button type="button" id="copy-button" class="copy-button">
+            Copy recipe
+          </button>
+        </div>
+
+        <article id="result" class="result-card"></article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="footer-main">
+        <a class="brand" href="#">
+          <span class="brand-mark">✳</span>
+          <span>AI Chef <b>Assistant</b></span>
+        </a>
+
+        <p>Turn everyday ingredients into something delicious.</p>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="developer-credit">
+          <span>DESIGNED & DEVELOPED BY</span>
+          <strong>Akram Raza</strong>
+          <small>B.Tech IT Student · Developer</small>
+        </div>
+
+        <div class="footer-links">
+          <a href="https://github.com/akramraza007" target="_blank" rel="noopener noreferrer">
+            GitHub ↗
+          </a>
+
+          <a href="https://www.linkedin.com/in/akram-raza07/" target="_blank" rel="noopener noreferrer">
+            LinkedIn ↗
+          </a>
+
+          <a href="#top" id="back-to-top">Back to top ↑</a>
+        </div>
+
+        <span class="footer-copy">© 2026 AI Chef Assistant</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/dompurify@3.1.6/dist/purify.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="/static/app.js"></script>
+  <script src="/static/my-kitchen.js"></script>
+  <script src="/static/cooking-mode.js"></script>
+</body>
+</html>

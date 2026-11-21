@@ -1,0 +1,240 @@
+#result-section .section-heading {
+  align-items: center;
+}
+
+#result-section .section-heading > div {
+  flex: 1;
+}
+
+#result-section .section-heading h2 {
+  margin-top: 8px;
+}
+
+#result-section .section-heading button {
+  flex-shrink: 0;
+}
+
+#result-section .section-heading .copy-button {
+  padding: 11px 16px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--white);
+  color: var(--olive);
+  font-size: 11px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+#result-section .section-heading .copy-button:hover {
+  border-color: var(--olive);
+  background: var(--cream);
+}
+
+#result {
+  padding: 42px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--white);
+  color: var(--ink);
+  line-height: 1.85;
+  overflow-wrap: anywhere;
+}
+
+#result h1 {
+  margin: 0 0 15px;
+  color: var(--ink);
+  font: 500 clamp(30px, 4vw, 42px)/1.2 var(--serif);
+}
+
+#result h2 {
+  margin: 32px 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+  font: 500 25px var(--serif);
+}
+
+#result h3 {
+  margin: 24px 0 10px;
+  color: var(--olive-dark);
+  font: 500 19px var(--serif);
+}
+
+#result p {
+  margin: 10px 0 15px;
+  color: #625e53;
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+#result ul,
+#result ol {
+  margin: 12px 0 22px;
+  padding-left: 24px;
+}
+
+#result li {
+  padding: 5px 0;
+  color: #625e53;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+#result strong {
+  color: var(--ink);
+}
+
+#result blockquote {
+  margin: 20px 0;
+  padding: 14px 18px;
+  border-left: 3px solid var(--olive);
+  background: var(--paper);
+  color: var(--muted);
+}
+
+/* Ingredient checklist */
+
+#result .ingredient-checklist {
+  display: grid;
+  gap: 9px;
+  padding: 0;
+  list-style: none;
+}
+
+#result .ingredient-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 11px 13px;
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  background: var(--paper);
+  transition: background 0.2s, opacity 0.2s;
+}
+
+#result .recipe-ingredient-check {
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  margin-top: 5px;
+  accent-color: var(--olive);
+  cursor: pointer;
+}
+
+#result .ingredient-text {
+  flex: 1;
+  min-width: 0;
+}
+
+#result .ingredient-checklist li.checked {
+  background: #f0f0e8;
+}
+
+#result .ingredient-checklist li.checked .ingredient-text {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+/* Numbered cooking instructions */
+
+#result ol:not(.ingredient-checklist) {
+  padding-left: 28px;
+}
+
+#result ol:not(.ingredient-checklist) li {
+  padding-left: 5px;
+  margin-bottom: 9px;
+}
+
+#result ol:not(.ingredient-checklist) li::marker {
+  color: var(--olive);
+  font-weight: 700;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  #result {
+    padding: 25px 19px;
+  }
+
+  #result h1 {
+    font-size: 31px;
+  }
+
+  #result h2 {
+    font-size: 22px;
+  }
+
+  #result-section .section-heading {
+    align-items: flex-start;
+  }
+
+  #result-section .section-heading > div {
+    width: 100%;
+  }
+
+  #result-section .section-heading button {
+    align-self: flex-start;
+  }
+}
+
+/* Print layout */
+
+@media print {
+  @page {
+    size: auto;
+    margin: 18mm;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  .navbar,
+  .hero,
+  .recipe-builder,
+  .footer,
+  .toast,
+  #result-section .section-heading,
+  #copy-button,
+  #print-button {
+    display: none !important;
+  }
+
+  .page-shell {
+    width: 100% !important;
+    max-width: none !important;
+  }
+
+  #result-section {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  #result {
+    padding: 0 !important;
+    border: 0 !important;
+    background: white !important;
+    color: black !important;
+  }
+
+  #result h1,
+  #result h2,
+  #result h3,
+  #result p,
+  #result li {
+    color: black !important;
+  }
+
+  #result .ingredient-checklist li {
+    background: white !important;
+    border-color: #ddd !important;
+    break-inside: avoid;
+  }
+
+  #result ol li {
+    break-inside: avoid;
+  }
+}
